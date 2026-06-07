@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>ZEERTER • Сведение • Буст Dota 2 • Музыка</title>
+    <meta name="description" content="ZEERTER - профессиональное сведение треков, буст MMR Dota 2. Почта: dersewejertyui@gmail.com">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ZEERTER">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#010101">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/686/686589.png">
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlpFRVJURVIiLAogICJzaG9ydF9uYW1lIjogIlpFRVJURVIiLAogICJzdGFydF91cmwiOiAiLi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwMTAxMDEiLAogICJ0aGVtZV9jb2xvciI6ICIjOGIwMDAwIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiaHR0cHM6Ly9jZG4taWNvbnMtcG5nLmZsYXRpY29uLmNvbS81MTIvNjg2LzY4NjU4OS5wbmciLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0KICBdCn0=">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root { --bg: #010101; --card: rgba(10,0,0,0.9); --red: #ff1111; --dark-red: #8b0000; --border: #3a0000; --text: #c0b0b0; --text2: #996666; --gold: #d4af37; --green: #00aa00; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { background:var(--bg); font-family:'Segoe UI','Inter',sans-serif; color:var(--text); line-height:1.5; overflow-x:hidden; background-image:radial-gradient(circle at 50% 0%, rgba(40,0,0,0.8) 0%, #010101 60%), radial-gradient(circle at 20% 100%, rgba(25,0,0,0.5) 0%, #010101 50%); }
+        .glitch-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:repeating-linear-gradient(0deg, rgba(80,0,0,0.03) 0px, rgba(0,0,0,0.9) 3px); pointer-events:none; z-index:2; }
+        .container { max-width:1200px; margin:0 auto; padding:0 16px; position:relative; z-index:5; }
+
+        /* Дельфин */
+        .dolphin-helper { position:fixed; bottom:16px; right:16px; z-index:100; cursor:pointer; animation:swim 4s infinite ease-in-out; filter:drop-shadow(0 0 15px #f00) drop-shadow(0 0 30px #900); transition:.3s; }
+        .dolphin-helper:hover { filter:drop-shadow(0 0 25px #f33) drop-shadow(0 0 50px #c00); transform:scale(1.1); }
+        .dolphin-body { font-size:3rem; color:#f11; text-shadow:0 0 20px #f00; animation:bounce 2s infinite; }
+        @keyframes swim { 0%,100%{transform:translateY(0)} 25%{transform:translateY(-10px)} 75%{transform:translateY(-5px)} }
+        @keyframes bounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+        .dolphin-speech { position:absolute; bottom:100%; right:0; background:rgba(5,0,0,0.97); border:2px solid var(--dark-red); border-radius:16px; padding:12px; width:240px; box-shadow:0 0 30px rgba(255,0,0,0.5); display:none; animation:fadeInUp .4s; }
+        .dolphin-speech::after { content:''; position:absolute; bottom:-10px; right:25px; border-width:10px 10px 0; border-style:solid; border-color:var(--dark-red) transparent transparent; }
+        .dolphin-speech.show { display:block; }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+        /* Хедер */
+        .header { display:flex; justify-content:space-between; align-items:center; padding:16px 0; border-bottom:2px solid #2a0000; flex-wrap:wrap; gap:12px; }
+        .logo { font-size:1.8rem; font-weight:900; letter-spacing:3px; text-transform:uppercase; color:#f11; text-shadow:0 0 20px #f00; font-family:'Cinzel',serif; cursor:pointer; }
+        .nav-links { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+        .nav-links a { color:#866; text-decoration:none; font-weight:600; text-transform:uppercase; letter-spacing:1px; transition:.3s; border-bottom:2px solid transparent; padding:3px 0; cursor:pointer; font-size:.7rem; }
+        .nav-links a:hover { color:#f44; border-bottom-color:#f11; }
+        .user-panel { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+
+        /* Кнопки */
+        .btn { padding:8px 14px; border-radius:18px; border:none; cursor:pointer; font-weight:700; transition:.3s; text-decoration:none; display:inline-block; font-size:.75rem; letter-spacing:1px; }
+        .btn-red { background:var(--dark-red); color:#fff; box-shadow:0 0 12px rgba(255,0,0,0.3); }
+        .btn-red:hover { background:#c00; box-shadow:0 0 25px rgba(255,0,0,0.6); }
+        .btn-outline { border:2px solid var(--dark-red); color:#f44; background:transparent; }
+        .btn-outline:hover { background:var(--dark-red); color:#fff; }
+        .btn-green { background:#050; color:#fff; }
+        .btn-green:hover { background:#080; }
+        .btn-gold { background:#860; color:#fff; }
+        .btn-gold:hover { background:#a80; }
+        .btn-sm { padding:5px 10px; font-size:.65rem; border-radius:10px; }
+        .btn-xs { padding:3px 8px; font-size:.6rem; border-radius:8px; }
+
+        /* Hero */
+        .hero { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; margin:30px 0 40px; gap:24px; }
+        .hero-text { flex:1 1 300px; }
+        .hero-text h1 { font-size:2.8rem; font-weight:900; text-transform:uppercase; color:#f11; font-family:'Cinzel',serif; text-shadow:0 0 25px #f00; margin-bottom:10px; }
+        .subtitle { font-size:1.2rem; font-weight:700; margin:10px 0 16px; border-left:3px solid var(--dark-red); padding-left:16px; color:#c00; }
+        .hero-visual { flex:1 1 200px; display:flex; justify-content:center; align-items:center; }
+        .neon-circle { width:160px; height:160px; background:radial-gradient(circle at 30% 30%, rgba(255,0,0,0.5), #010101 90%); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 0 60px rgba(255,0,0,0.6); border:2px solid var(--dark-red); font-size:3.5rem; color:#f11; }
+        .donate-buttons { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+        .btn-donate { background:rgba(20,0,0,0.9); border:2px solid var(--dark-red); color:#fcc; font-weight:700; padding:8px 16px; border-radius:24px; font-size:.8rem; cursor:pointer; transition:.3s; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+        .btn-donate:hover { background:var(--dark-red); color:#fff; box-shadow:0 0 30px rgba(255,0,0,0.7); }
+        .btn-donate.pulse { animation:btnPulse 2s infinite; }
+        @keyframes btnPulse { 0%{box-shadow:0 0 15px rgba(255,0,0,0.2)} 50%{box-shadow:0 0 30px rgba(255,0,0,0.5)} 100%{box-shadow:0 0 15px rgba(255,0,0,0.2)} }
+
+        /* Секции */
+        .section { margin:24px 0; padding-top:8px; }
+        .section-title { font-size:1.5rem; font-weight:700; margin:30px 0 16px; text-transform:uppercase; letter-spacing:2px; font-family:'Cinzel',serif; color:#f22; text-shadow:0 0 15px #f00; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; text-align:center; transition:.3s; }
+        .card:hover { border-color:var(--dark-red); box-shadow:0 0 20px rgba(255,0,0,0.3); }
+        .card i { font-size:1.5rem; color:#f22; margin-bottom:8px; }
+        .card h3 { color:#e0d0d0; margin-bottom:6px; font-size:.95rem; }
+        .price { font-weight:800; color:#f33; font-size:1rem; margin:6px 0; }
+        .btn-card { display:inline-block; margin-top:6px; background:var(--dark-red); color:#fff; font-weight:700; padding:6px 14px; border-radius:16px; cursor:pointer; border:none; transition:.3s; font-size:.7rem; }
+        .btn-card:hover { background:#c00; }
+
+        /* Табы */
+        .tabs { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+        .tab { padding:6px 12px; border:1px solid var(--border); border-radius:12px; cursor:pointer; transition:.3s; color:#c88; font-size:.7rem; }
+        .tab.active { background:var(--dark-red); color:#fff; border-color:#f11; }
+        .tab-content { display:none; }
+        .tab-content.active { display:block; }
+        .chat-box { height:200px; overflow-y:auto; background:#050000; border:1px solid var(--border); border-radius:8px; padding:10px; margin-bottom:8px; }
+        .message { margin-bottom:6px; padding:5px 10px; border-radius:10px; max-width:80%; font-size:.75rem; }
+        .message.user { background:#3a0000; margin-left:auto; color:#fcc; }
+        .message.admin { background:#1a0000; border:1px solid #5a0000; color:#c88; }
+
+        /* Модалки */
+        .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:200; justify-content:center; align-items:center; }
+        .modal.active { display:flex; }
+        .modal-content { background:#0a0000; border:2px solid var(--dark-red); border-radius:12px; padding:20px; max-width:420px; width:90%; box-shadow:0 0 30px rgba(255,0,0,0.5); max-height:80vh; overflow-y:auto; }
+        .modal-content h2 { color:#f22; margin-bottom:12px; font-size:1.1rem; }
+        .form-group { margin-bottom:10px; }
+        .form-group label { display:block; margin-bottom:3px; color:#c88; font-size:.75rem; }
+        .form-group input, .form-group textarea, .form-group select { width:100%; padding:8px; background:#1a0000; border:1px solid var(--border); border-radius:6px; color:#fff; font-size:.8rem; outline:none; font-family:inherit; }
+        .form-group input:focus, .form-group textarea:focus { border-color:var(--dark-red); }
+
+        /* Анимации */
+        @keyframes shatter { 0%{transform:scale(1);opacity:1} 50%{transform:scale(1.1)rotate(5deg);opacity:.6} 100%{transform:scale(0)rotate(20deg);opacity:0} }
+        .shatter { animation:shatter .7s ease-in forwards; }
+        .review-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; }
+        .review-card .stars { color:var(--gold); margin-bottom:4px; }
+        .review-card .reply { background:#1a0000; border-left:2px solid var(--dark-red); padding:6px; margin-top:6px; border-radius:4px; }
+        .quote-block { background:linear-gradient(105deg, rgba(139,0,0,0.3), rgba(60,0,0,0.2), #010101 80%); border-left:3px solid var(--dark-red); padding:20px; margin:24px 0; font-size:1rem; font-style:italic; color:#b08080; border-radius:0 12px 12px 0; }
+        .footer { border-top:2px solid #2a0000; padding:16px 0; display:flex; justify-content:space-between; flex-wrap:wrap; margin-top:30px; color:#644; gap:12px; font-size:.7rem; }
+        .social-icons a { color:#855; font-size:1.2rem; margin-right:10px; transition:.2s; }
+        .social-icons a:hover { color:#f33; text-shadow:0 0 10px #f00; }
+        .hidden { display:none!important; }
+        .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:.6rem; font-weight:700; }
+        .badge-new { background:var(--dark-red); color:#fcc; }
+        .badge-work { background:#630; color:#fc9; }
+        .badge-done { background:#030; color:#9f9; }
+        .email-link { color:#f44; text-decoration:none; font-weight:700; }
+        .email-link:hover { color:#f66; }
+        .steam-link { color:#6cf; text-decoration:none; font-weight:600; }
+        .steam-link:hover { color:#9df; }
+
+        /* Адаптив */
+        @media (min-width:1200px) { .hero-text h1 { font-size:3.5rem; } .subtitle { font-size:1.5rem; } .neon-circle { width:220px; height:220px; font-size:4.5rem; } .logo { font-size:2.2rem; } .dolphin-body { font-size:4rem; } .section-title { font-size:2rem; } .grid { grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); } .card { padding:20px; } .btn { font-size:.8rem; padding:8px 16px; } }
+        @media (max-width:768px) { .hero-text h1 { font-size:2.2rem; } .subtitle { font-size:1rem; } .neon-circle { width:120px; height:120px; font-size:2.5rem; } .logo { font-size:1.5rem; } .dolphin-body { font-size:2.5rem; } .section-title { font-size:1.3rem; } .grid { grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); } }
+        @media (max-width:480px) { .hero { flex-direction:column; text-align:center; } .hero-text h1 { font-size:1.8rem; } .subtitle { font-size:.9rem; border-left:none; padding-left:0; } .neon-circle { width:100px; height:100px; font-size:2rem; } .nav-links { gap:4px; } .nav-links a { font-size:.6rem; } .dolphin-body { font-size:2rem; } .grid { grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); } .card { padding:12px; } }
+    </style>
+</head>
+<body>
+    <div class="glitch-overlay"></div>
+    <audio id="dingSound" preload="auto"><source src="https://www.soundjay.com/buttons/sounds/button-09.mp3" type="audio/mpeg"></audio>
+
+    <div class="dolphin-helper" id="dolphinHelper">
+        <div class="dolphin-speech" id="dolphinSpeech">
+            <h4><i class="fas fa-water"></i> Привет! Я помощник</h4>
+            <p>Связь с автором:</p>
+            <a href="mailto:dersewejertyui@gmail.com"><i class="fas fa-envelope"></i> dersewejertyui@gmail.com</a>
+            <p style="margin-top:4px;"><a href="https://t.me/Derse22" target="_blank"><i class="fab fa-telegram"></i> @Derse22</a></p>
+            <p style="font-size:.6rem;">Нажми на меня, чтобы скрыть</p>
+        </div>
+        <div class="dolphin-body"><i class="fas fa-fish"></i></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">ZEERTER</div>
+            <div class="nav-links">
+                <a onclick="scrollToSection('hero')">Главная</a>
+                <a onclick="scrollToSection('services')">Сведение</a>
+                <a onclick="scrollToSection('boost')">Буст</a>
+                <a onclick="scrollToSection('donate')">💰 Оплата</a>
+                <a onclick="scrollToSection('links')">Ссылки</a>
+                <a onclick="scrollToSection('reviews-section')">Отзывы</a>
+                <a onclick="scrollToSection('dashboard-section')">Кабинет</a>
+            </div>
+            <div class="user-panel">
+                <span id="userDisplay" style="color:#f44;font-size:.7rem;"></span>
+                <button class="btn btn-outline btn-sm" onclick="openAuth()" id="authBtn">Войти</button>
+                <button class="btn btn-red btn-sm hidden" onclick="logout()" id="logoutBtn">Выйти</button>
+            </div>
+        </header>
+
+        <section class="hero" id="hero">
+            <div class="hero-text">
+                <h1>ZEERTER</h1>
+                <div class="subtitle">СВЕДЕНИЕ • БУСТ DOTA 2 • МУЗЫКА</div>
+                <p style="color:var(--text2); margin-bottom:10px; font-size:.8rem;"><i class="fas fa-envelope"></i> <a href="mailto:dersewejertyui@gmail.com" class="email-link">dersewejertyui@gmail.com</a></p>
+                <div class="donate-buttons">
+                    <a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="btn-donate pulse"><i class="fas fa-heart"></i> ДОНАТ</a>
+                    <a href="https://boosty.to/dersewejertyui/donate" target="_blank" class="btn-donate"><i class="fas fa-star"></i> BOOSTY</a>
+                </div>
+            </div>
+            <div class="hero-visual"><div class="neon-circle"><i class="fas fa-bolt"></i></div></div>
+        </section>
+
+        <div class="quote-block">«ZEERTER — <strong style="color:#f33;">качество</strong>. Сведение, буст, музыка.»</div>
+
+        <div class="section" id="donate">
+            <h2 class="section-title">💰 ОПЛАТА УСЛУГ</h2>
+            <div class="grid">
+                <div class="card"><i class="fas fa-sliders-h"></i><h3>Сведение</h3><div class="price">500 ₽</div><a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="btn-card">💳 Оплатить</a></div>
+                <div class="card"><i class="fas fa-compact-disc"></i><h3>Мастеринг</h3><div class="price">300 ₽</div><a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="btn-card">💳 Оплатить</a></div>
+                <div class="card"><i class="fas fa-music"></i><h3>Создание трека</h3><div class="price">1500 ₽</div><a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="btn-card">💳 Оплатить</a></div>
+                <div class="card"><i class="fas fa-arrow-trend-up"></i><h3>MMR Буст</h3><div class="price">от 500 ₽</div><a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="btn-card">💳 Оплатить</a></div>
+                <div class="card"><i class="fas fa-crosshairs"></i><h3>Калибровка</h3><div class="price">1500 ₽</div><a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="btn-card">💳 Оплатить</a></div>
+                <div class="card"><i class="fas fa-ghost"></i><h3>Буст с дуо</h3><div class="price">от 800 ₽</div><a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="btn-card">💳 Оплатить</a></div>
+            </div>
+        </div>
+
+        <div class="section" id="links">
+            <h2 class="section-title">МОИ ССЫЛКИ</h2>
+            <div class="grid">
+                <a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="card" style="text-decoration:none;color:inherit;"><i class="fas fa-dollar-sign"></i><h3>DonationAlerts</h3></a>
+                <a href="https://boosty.to/dersewejertyui/donate" target="_blank" class="card" style="text-decoration:none;color:inherit;"><i class="fas fa-star"></i><h3>Boosty</h3></a>
+                <a href="mailto:dersewejertyui@gmail.com" class="card" style="text-decoration:none;color:inherit;"><i class="fas fa-envelope"></i><h3>Почта</h3></a>
+                <a href="https://t.me/ZEERTERZERO1" target="_blank" class="card" style="text-decoration:none;color:inherit;"><i class="fab fa-telegram-plane"></i><h3>TG Канал</h3></a>
+                <a href="https://t.me/Derse22" target="_blank" class="card" style="text-decoration:none;color:inherit;"><i class="fab fa-telegram"></i><h3>@Derse22</h3></a>
+                <a href="https://discord.gg/38ay7cmx" target="_blank" class="card" style="text-decoration:none;color:inherit;"><i class="fab fa-discord"></i><h3>Discord</h3></a>
+                <a href="https://www.youtube.com/@ZXCZEERTER123" target="_blank" class="card" style="text-decoration:none;color:inherit;"><i class="fab fa-youtube"></i><h3>YouTube</h3></a>
+                <a href="https://steamcommunity.com/profiles/76561199491066695/" target="_blank" class="card" style="text-decoration:none;color:inherit;"><i class="fab fa-steam"></i><h3>Steam</h3></a>
+            </div>
+        </div>
+
+        <div class="section" id="services">
+            <h2 class="section-title">СВЕДЕНИЕ И МУЗЫКА</h2>
+            <div class="grid">
+                <div class="card"><i class="fas fa-sliders-h"></i><h3>Сведение</h3><div class="price">от 500 ₽</div><a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="btn-card">💳 Оплатить</a></div>
+                <div class="card"><i class="fas fa-compact-disc"></i><h3>Мастеринг</h3><div class="price">от 300 ₽</div><a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="btn-card">💳 Оплатить</a></div>
+                <div class="card"><i class="fas fa-music"></i><h3>Создание трека</h3><div class="price">от 1500 ₽</div><a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="btn-card">💳 Оплатить</a></div>
+            </div>
+        </div>
+
+        <div class="section" id="boost">
+            <h2 class="section-title">БУСТ DOTA 2</h2>
+            <div class="grid">
+                <div class="card"><i class="fas fa-arrow-trend-up"></i><h3>MMR Буст</h3><div class="price">от 500 ₽</div><a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="btn-card">💳 Оплатить</a></div>
+                <div class="card"><i class="fas fa-crosshairs"></i><h3>Калибровка</h3><div class="price">1500 ₽</div><a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="btn-card">💳 Оплатить</a></div>
+                <div class="card"><i class="fas fa-ghost"></i><h3>Буст с дуо</h3><div class="price">от 800 ₽</div><a href="https://www.donationalerts.com/r/zeerter6566" target="_blank" class="btn-card">💳 Оплатить</a></div>
+            </div>
+            <p style="margin-top:8px;color:var(--text2); font-size:.75rem;"><i class="fab fa-steam"></i> Steam: <a href="https://steamcommunity.com/profiles/76561199491066695/" target="_blank" class="steam-link">76561199491066695</a></p>
+        </div>
+
+        <div class="section" id="reviews-section">
+            <h2 class="section-title">ОТЗЫВЫ</h2>
+            <div id="reviewsList"></div>
+            <button class="btn btn-red btn-sm" onclick="openReviewModal()" style="margin-top:8px;">Оставить отзыв</button>
+        </div>
+
+        <div class="section" id="dashboard-section">
+            <div id="dashboard" class="hidden">
+                <h2 class="section-title">ЛИЧНЫЙ КАБИНЕТ</h2>
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('orders')">Заказы</div>
+                    <div class="tab" onclick="switchTab('chat')">Чат</div>
+                    <div class="tab" onclick="switchTab('profile')">Профиль</div>
+                    <div class="tab hidden" onclick="switchTab('admin')" id="tabAdmin">Админ</div>
+                </div>
+                <div class="tab-content active" id="tab-orders"><div id="ordersList"><p style="color:#666;">Нет заказов</p></div></div>
+                <div class="tab-content" id="tab-chat">
+                    <div class="chat-box" id="chatMessages"><p style="color:#666;">Нет сообщений</p></div>
+                    <div style="display:flex;gap:6px;"><input type="text" id="chatInput" placeholder="Сообщение..." style="flex:1;padding:6px;background:#1a0000;border:1px solid var(--border);color:#fff;border-radius:6px;font-size:.7rem;"><button class="btn btn-red btn-sm" onclick="sendMessage()">Отпр.</button></div>
+                </div>
+                <div class="tab-content" id="tab-profile"><div class="card" style="text-align:left;"><p style="font-size:.8rem;"><strong>Имя:</strong> <span id="profileName"></span></p><p style="font-size:.8rem;"><strong>Email:</strong> <span id="profileEmail"></span></p><p style="font-size:.8rem;"><strong>Роль:</strong> <span id="profileRole"></span></p></div></div>
+                <div class="tab-content" id="tab-admin"><h3 style="color:#f22;">Заказы</h3><div id="adminOrdersList"></div><h3 style="color:#f22;margin-top:12px;">Пользователи</h3><div id="adminUsersList"></div></div>
+            </div>
+            <div id="loginPrompt" style="text-align:center;padding:20px;"><h3 style="color:#f44;">🔐 Войдите в аккаунт</h3><button class="btn btn-red btn-sm" onclick="openAuth()">Войти / Регистрация</button></div>
+        </div>
+
+        <footer class="footer">
+            <div class="social-icons">
+                <a href="mailto:dersewejertyui@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://t.me/Derse22" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://discord.gg/38ay7cmx" target="_blank"><i class="fab fa-discord"></i></a>
+                <a href="https://www.youtube.com/@ZXCZEERTER123" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://steamcommunity.com/profiles/76561199491066695/" target="_blank"><i class="fab fa-steam"></i></a>
+            </div>
+            <div><strong style="color:#f33;">ZEERTER</strong> © 2025<br><small>dersewejertyui@gmail.com</small></div>
+        </footer>
+    </div>
+
+    <div class="modal" id="authModal"><div class="modal-content"><h2>Вход / Регистрация</h2><div class="form-group" id="emailGroup"><label>Email</label><input type="email" id="authEmail" placeholder="real@email.com" oninput="validateEmail()"><span class="error-msg" style="color:#f44;font-size:.6rem;display:none;">Введите настоящий email</span></div><div class="form-group"><label>Пароль</label><input type="password" id="authPass" placeholder="Минимум 4 символа"></div><div class="form-group"><label>Имя</label><input type="text" id="authName" placeholder="Твой ник"></div><div style="display:flex;gap:6px;"><button class="btn btn-red btn-sm" onclick="login()">Войти</button><button class="btn btn-outline btn-sm" onclick="register()">Регистрация</button><button class="btn btn-outline btn-sm" onclick="closeAuth()">Закрыть</button></div><p id="authError" style="color:#f44;font-size:.7rem;"></p><p style="color:#666;font-size:.6rem;">Админ: admin@zeerter.com / admin123</p></div></div>
+    <div class="modal" id="orderModal"><div class="modal-content"><h2>Заказ: <span id="orderType"></span></h2><div class="form-group"><label>Описание</label><textarea id="orderDesc" rows="3"></textarea></div><div class="form-group"><label>Контакты</label><input type="text" id="orderContact" placeholder="TG / Discord / Email"></div><button class="btn btn-red btn-sm" onclick="submitOrder()">Отправить</button><button class="btn btn-outline btn-sm" onclick="closeOrder()">Отмена</button></div></div>
+    <div class="modal" id="replyModal"><div class="modal-content"><h2>Ответ</h2><div class="form-group"><label>Сообщение</label><textarea id="replyText" rows="2"></textarea></div><button class="btn btn-red btn-sm" onclick="submitReply()">Отправить</button><button class="btn btn-outline btn-sm" onclick="closeReply()">Закрыть</button></div></div>
+    <div class="modal" id="reviewModal"><div class="modal-content"><h2>Отзыв</h2><div class="form-group"><label>Оценка</label><select id="reviewRating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div class="form-group"><label>Текст</label><textarea id="reviewText" rows="2"></textarea></div><button class="btn btn-red btn-sm" onclick="submitReview()">Отправить</button><button class="btn btn-outline btn-sm" onclick="closeReview()">Отмена</button></div></div>
+
+    <script>
+        (function(){ emailjs.init('YOUR_PUBLIC_KEY'); })();
+        function playDing(){ let a=document.getElementById('dingSound'); if(a){a.currentTime=0;a.play().catch(()=>{});} }
+        function getDB(){ return { users:JSON.parse(localStorage.getItem('zt_users')||'[]'), orders:JSON.parse(localStorage.getItem('zt_orders')||'[]'), messages:JSON.parse(localStorage.getItem('zt_messages')||'[]'), reviews:JSON.parse(localStorage.getItem('zt_reviews')||'[]'), currentUser:JSON.parse(localStorage.getItem('zt_currentUser')||'null') }; }
+        function saveDB(db){ localStorage.setItem('zt_users',JSON.stringify(db.users)); localStorage.setItem('zt_orders',JSON.stringify(db.orders)); localStorage.setItem('zt_messages',JSON.stringify(db.messages)); localStorage.setItem('zt_reviews',JSON.stringify(db.reviews)); localStorage.setItem('zt_currentUser',JSON.stringify(db.currentUser)); }
+        function initAdmin(){ let db=getDB(); if(!db.users.find(u=>u.email==='admin@zeerter.com')){ db.users.push({id:1,name:'Дима (ZEERTER)',email:'admin@zeerter.com',password:'admin123',role:'admin',createdAt:new Date().toISOString()}); saveDB(db); } }
+        function isValidEmail(email){ const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/; if(!re.test(email)) return false; const domain=email.split('@')[1].toLowerCase(); const real=['gmail.com','yahoo.com','outlook.com','hotmail.com','icloud.com','protonmail.com','mail.ru','yandex.ru','bk.ru','inbox.ru','list.ru','rambler.ru']; return real.includes(domain); }
+        function validateEmail(){ let email=document.getElementById('authEmail').value.trim(); let group=document.getElementById('emailGroup'); if(!group) return; group.classList.remove('error','success'); if(email&&!isValidEmail(email)) group.classList.add('error'); else if(email&&isValidEmail(email)) group.classList.add('success'); }
+        function checkAuth(){ let db=getDB(); if(db.currentUser){ document.getElementById('authBtn').classList.add('hidden'); document.getElementById('logoutBtn').classList.remove('hidden'); document.getElementById('userDisplay').textContent='👤 '+db.currentUser.name; document.getElementById('dashboard').classList.remove('hidden'); document.getElementById('loginPrompt').classList.add('hidden'); document.getElementById('tabAdmin').classList.toggle('hidden',db.currentUser.role!=='admin'); loadDashboard(); } else { document.getElementById('authBtn').classList.remove('hidden'); document.getElementById('logoutBtn').classList.add('hidden'); document.getElementById('userDisplay').textContent=''; document.getElementById('dashboard').classList.add('hidden'); document.getElementById('loginPrompt').classList.remove('hidden'); } }
+        function openAuth(){ document.getElementById('authModal').classList.add('active'); }
+        function closeAuth(){ document.getElementById('authModal').classList.remove('active'); document.getElementById('authError').textContent=''; }
+        function login(){ let db=getDB(); let u=db.users.find(u=>u.email===document.getElementById('authEmail').value.trim()&&u.password===document.getElementById('authPass').value.trim()); if(u){db.currentUser=u;saveDB(db);closeAuth();checkAuth();} else document.getElementById('authError').textContent='Неверный email или пароль'; }
+        function register(){ let email=document.getElementById('authEmail').value.trim(); let pass=document.getElementById('authPass').value.trim(); let name=document.getElementById('authName').value.trim()||'Пользователь'; if(!email||!pass){document.getElementById('authError').textContent='Заполните все поля';return;} if(!isValidEmail(email)){document.getElementById('authError').textContent='Введите настоящий email';return;} if(pass.length<4){document.getElementById('authError').textContent='Пароль минимум 4 символа';return;} let db=getDB(); if(db.users.find(u=>u.email===email)){document.getElementById('authError').textContent='Пользователь уже существует';return;} let user={id:Date.now(),name,email,password:pass,role:'user',verified:true,createdAt:new Date().toISOString()}; db.users.push(user); db.currentUser=user; saveDB(db); closeAuth(); checkAuth(); sendEmailToOwner('🆕 Новый пользователь ZEERTER',`Имя: ${name}\nEmail: ${email}\nДата: ${new Date().toLocaleString()}`); alert('✅ Регистрация успешна!'); }
+        function logout(){ let db=getDB(); db.currentUser=null; saveDB(db); checkAuth(); }
+        function sendEmailToOwner(subject,message){ emailjs.send('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID',{to_email:'dersewejertyui@gmail.com',subject:subject,message:message}).then(()=>console.log('✅')).catch(e=>console.log(e)); }
+        function createOrder(type){ if(!getDB().currentUser){alert('Войдите!');openAuth();return;} document.getElementById('orderType').textContent=type; document.getElementById('orderModal').classList.add('active'); }
+        function closeOrder(){ document.getElementById('orderModal').classList.remove('active'); }
+        function submitOrder(){ let db=getDB(); let desc=document.getElementById('orderDesc').value.trim(); if(!desc) return alert('Опиши!'); let order={id:Date.now(),userId:db.currentUser.id,userName:db.currentUser.name,userEmail:db.currentUser.email,type:document.getElementById('orderType').textContent,desc,contact:document.getElementById('orderContact').value.trim(),status:'Новый',createdAt:new Date().toISOString(),replies:[],completed:false}; db.orders.push(order); saveDB(db); closeOrder(); loadOrders(); playDing(); sendEmailToOwner('🆕 Новый заказ: '+order.type,`Тип: ${order.type}\nОт: ${order.userName}\nОписание: ${order.desc}\nКонтакты: ${order.contact||'не указаны'}`); alert('✅ Заказ создан!'); }
+        function loadOrders(){ let db=getDB(); let orders=db.currentUser.role==='admin'?db.orders:db.orders.filter(o=>o.userId===db.currentUser.id); let html=''; orders.sort((a,b)=>b.id-a.id).forEach(o=>{ let bc=o.status==='В работе'?'badge-work':o.status==='Выполнен'?'badge-done':'badge-new'; let replies=o.replies.map(r=>`<div class="reply"><strong>${r.userName}:</strong> ${r.text}<br><small>${new Date(r.createdAt).toLocaleString()}</small></div>`).join(''); html+=`<div class="card" style="text-align:left;margin-bottom:8px;${o.completed?'text-decoration:line-through;opacity:.6;':''}" id="order-${o.id}"><strong>${o.type}</strong> <span class="badge ${bc}">${o.status}</span><p style="font-size:.7rem;">${o.desc}</p><small style="font-size:.6rem;">📅 ${new Date(o.createdAt).toLocaleString()} | 👤 ${o.userName}</small>${o.contact?`<br><small style="font-size:.6rem;">📞 ${o.contact}</small>`:''}${replies}<div style="margin-top:4px;display:flex;gap:3px;flex-wrap:wrap;">${db.currentUser.role==='admin'&&!o.completed?`<button class="btn btn-green btn-xs" onclick="acceptOrder(${o.id})">✅</button><button class="btn btn-red btn-xs" onclick="completeOrder(${o.id})">✔️</button><button class="btn btn-outline btn-xs" onclick="openReply(${o.id})">💬</button><button class="btn btn-outline btn-xs" onclick="deleteOrder(${o.id})">🗑️</button>`:''}${!o.completed&&db.currentUser.id===o.userId?`<button class="btn btn-red btn-xs" onclick="completeOrder(${o.id})">✔️</button>`:''}${o.completed?'<span style="color:#0a0;">✅ Выполнен</span>':''}<a href="mailto:dersewejertyui@gmail.com" class="btn btn-gold btn-xs"><i class="fas fa-envelope"></i></a></div></div>`; }); document.getElementById('ordersList').innerHTML=html||'<p style="color:#666;">Нет заказов</p>'; if(db.currentUser.role==='admin') document.getElementById('adminOrdersList').innerHTML=html; }
+        function acceptOrder(id){ let db=getDB(); let o=db.orders.find(o=>o.id===id); if(!o) return; o.status='В работе'; saveDB(db); loadOrders(); playDing(); }
+        function completeOrder(id){ if(!confirm('Завершить?')) return; let db=getDB(); let o=db.orders.find(o=>o.id===id); if(!o) return; o.status='Выполнен'; o.completed=true; saveDB(db); let el=document.getElementById('order-'+id); if(el){el.classList.add('shatter');setTimeout(()=>loadOrders(),700);} else loadOrders(); playDing(); }
+        function deleteOrder(id){ if(!confirm('Удалить?')) return; let db=getDB(); db.orders=db.orders.filter(o=>o.id!==id); saveDB(db); loadOrders(); }
+        let replyId=null;
+        function openReply(id){ replyId=id; document.getElementById('replyModal').classList.add('active'); }
+        function closeReply(){ document.getElementById('replyModal').classList.remove('active'); }
+        function submitReply(){ let db=getDB(); let text=document.getElementById('replyText').value.trim(); if(!text) return; let o=db.orders.find(o=>o.id===replyId); if(!o) return; o.replies.push({userId:db.currentUser.id,userName:db.currentUser.name,text,createdAt:new Date().toISOString()}); saveDB(db); closeReply(); loadOrders(); playDing(); }
+        function sendMessage(){ let db=getDB(); if(!db.currentUser) return; let text=document.getElementById('chatInput').value.trim(); if(!text) return; db.messages.push({id:Date.now(),userId:db.currentUser.id,userName:db.currentUser.name,text,createdAt:new Date().toISOString()}); if(db.messages.length>200) db.messages=db.messages.slice(-200); saveDB(db); document.getElementById('chatInput').value=''; loadMessages(); }
+        function loadMessages(){ let db=getDB(); let html=db.messages.slice(-50).map(m=>`<div class="message ${m.userId===db.currentUser.id?'user':'admin'}"><strong>${m.userName}:</strong> ${m.text}<small>${new Date(m.createdAt).toLocaleString()}</small></div>`).join(''); document.getElementById('chatMessages').innerHTML=html||'<p style="color:#666;">Нет сообщений</p>'; document.getElementById('chatMessages').scrollTop=document.getElementById('chatMessages').scrollHeight; }
+        function openReviewModal(){ document.getElementById('reviewModal').classList.add('active'); }
+        function closeReview(){ document.getElementById('reviewModal').classList.remove('active'); }
+        function submitReview(){ let db=getDB(); let text=document.getElementById('reviewText').value.trim(); if(!text) return alert('Напиши!'); db.reviews.push({id:Date.now(),userId:db.currentUser?.id||0,userName:db.currentUser?.name||'Гость',rating:+document.getElementById('reviewRating').value,text,createdAt:new Date().toISOString(),replies:[]}); saveDB(db); closeReview(); loadReviews(); playDing(); }
+        function loadReviews(){ let db=getDB(); let html=db.reviews.sort((a,b)=>b.id-a.id).map(r=>`<div class="review-card"><div class="stars">${'⭐'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div><p style="font-size:.8rem;">${r.text}</p><small style="font-size:.65rem;">${r.userName} • ${new Date(r.createdAt).toLocaleString()}</small>${db.currentUser?.role==='admin'?`<button class="btn btn-outline btn-xs" onclick="replyToReview(${r.id})">Ответить</button>`:''}${r.replies.map(rp=>`<div class="reply"><strong>Дима:</strong> ${rp.text}</div>`).join('')}</div>`).join(''); document.getElementById('reviewsList').innerHTML=html||'<p style="color:#666;">Нет отзывов</p>'; }
+        function replyToReview(id){ let text=prompt('Ответ:'); if(!text) return; let db=getDB(); let r=db.reviews.find(r=>r.id===id); if(!r) return; r.replies.push({text,createdAt:new Date().toISOString()}); saveDB(db); loadReviews(); }
+        function switchTab(tab){ document.querySelectorAll('#dashboard .tab').forEach(t=>t.classList.remove('active')); document.querySelectorAll('#dashboard .tab-content').forEach(t=>t.classList.remove('active')); document.querySelector(`#dashboard .tab[onclick*="${tab}"]`)?.classList.add('active'); document.getElementById('tab-'+tab)?.classList.add('active'); if(tab==='chat') loadMessages(); if(tab==='orders') loadOrders(); if(tab==='profile') loadProfile(); if(tab==='admin') loadAdminPanel(); }
+        function loadDashboard(){ loadOrders(); loadProfile(); }
+        function loadProfile(){ let db=getDB(); if(!db.currentUser) return; document.getElementById('profileName').textContent=db.currentUser.name; document.getElementById('profileEmail').textContent=db.currentUser.email; document.getElementById('profileRole').textContent=db.currentUser.role==='admin'?'Админ 👑':'Пользователь'; }
+        function loadAdminPanel(){ loadOrders(); document.getElementById('adminUsersList').innerHTML=getDB().users.map(u=>`<div class="card" style="text-align:left;margin:4px 0;"><strong>${u.name}</strong> (${u.email}) - ${u.role} ${u.role!=='admin'?`<button class="btn btn-outline btn-xs" onclick="deleteUser(${u.id})">Удалить</button>`:''}</div>`).join(''); }
+        function deleteUser(id){ if(!confirm('Удалить?')) return; let db=getDB(); db.users=db.users.filter(u=>u.id!==id); db.orders=db.orders.filter(o=>o.userId!==id); saveDB(db); loadAdminPanel(); }
+        function scrollToSection(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}); }
+        (function(){ let d=document.getElementById('dolphinHelper'),s=document.getElementById('dolphinSpeech'),v=true; setTimeout(()=>s.classList.add('show'),1500); setTimeout(()=>{s.classList.remove('show');v=false;},12000); d.onclick=e=>{e.stopPropagation();v?(s.classList.remove('show'),v=false):(s.classList.add('show'),v=true);}; })();
+        window.addEventListener('DOMContentLoaded',()=>{ initAdmin(); checkAuth(); loadReviews(); });
+        document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',function(e){if(e.target===this)this.classList.remove('active');}));
+        console.log('🔥 ZEERTER готов! Письма на: dersewejertyui@gmail.com');
+    </script>
+</body>
+</html>
